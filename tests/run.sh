@@ -12,4 +12,8 @@ python3 ../mksysb2ncdu -q -e < sample.backup | cmp - "$out"
 cmp "$out" sample.ncdu.json
 # without -e: ncdu 1.x compatible, sizes only
 python3 ../mksysb2ncdu -q sample.backup | grep -q '"uid"\|"mode"' && { echo "uid/mode without -e"; exit 1; }
+# named extended attributes (FS_NAME_EA, backup -U / mksysb default), plain and packed
+for f in ea ea-packed; do
+    python3 ../mksysb2ncdu -q -e $f.backup | cmp - $f.ncdu.json
+done
 echo "OK"

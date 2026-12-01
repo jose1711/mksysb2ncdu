@@ -1,0 +1,5 @@
+[1,2,{"progname":"mksysb2ncdu","progver":"1.0","timestamp":1796109314},
+[{"name":"/","asize":0,"dsize":0,"uid":0,"gid":0,"mode":16877,"mtime":1796109308},
+{"name":"f1","asize":6,"dsize":4096,"uid":0,"gid":0,"mode":33188,"mtime":1796109308},
+{"name":"f2","asize":6,"dsize":4096,"uid":0,"gid":0,"mode":33188,"mtime":1796109308},
+[{"name":"lost+found","asize":0,"dsize":0,"uid":0,"gid":0,"mode":16877,"mtime":1796109306}]]]

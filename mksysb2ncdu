@@ -17,7 +17,8 @@ starts with struct hdr (len in 8-byte dwords, type, magic 60011 or 60012 = packe
 FS_NAME_X (11) / FS_NAME_LF (12, 64-bit sizes) / FS_NAME_E (15) describe a file; for types 11
 and 12 (except symlinks) a struct sac_rec plus ACL/PCL follows the header; then the file data
 (dsize bytes if packed, size bytes otherwise, padded to 8); FS_NAME_ACL (14) records carry
-typed ACLs. FS_END (7) ends the backup.
+typed ACLs and FS_NAME_EA (13, FS_NAME_X layout, no sac_rec) named extended attributes
+(mksysb/backup -U); both follow the file they belong to. FS_END (7) ends the backup.
 """
 import argparse
 import os
@@ -29,7 +30,7 @@ MAGIC = 60011         # 0xea6b
 PACKED_MAGIC = 60012  # 0xea6c (Huffman pack)
 MAGICS = (MAGIC, PACKED_MAGIC)
 FS_VOLUME, FS_END, FS_VOLEND = 0, 7, 6
-FS_NAME_X, FS_NAME_LF, FS_NAME_ACL, FS_NAME_E = 11, 12, 14, 15
+FS_NAME_X, FS_NAME_LF, FS_NAME_EA, FS_NAME_ACL, FS_NAME_E = 11, 12, 13, 14, 15
 NAME_TYPES = (FS_NAME_X, FS_NAME_LF, FS_NAME_E)
 S_IFMT, S_IFDIR, S_IFREG, S_IFLNK = 0o170000, 0o040000, 0o100000, 0o120000
 VOL_SIG = b'by name'
@@ -193,7 +194,8 @@ def parse(r, warn):
                 mtime, = struct.unpack_from('<i', h, 0x24)
                 dsize, = struct.unpack_from('<q', h, 0x40)
                 name = h[0x48:]
-        elif typ == FS_NAME_X:
+        elif typ in (FS_NAME_X, FS_NAME_EA):
+            # FS_NAME_EA: same layout as FS_NAME_X, name = attribute name, size = value length
             size, = struct.unpack_from('<i', h, 0x18)
             mtime, = struct.unpack_from('<i', h, 0x20)
             dsize, = struct.unpack_from('<i', h, 0x38)
@@ -220,7 +222,7 @@ def parse(r, warn):
         if typ in NAME_TYPES:
             name = name.split(b'\0', 1)[0]
             yield (name, mode, uid, gid, size, mtime, nlink, r.pos - hp, ok)
-        elif typ == FS_NAME_ACL:
+        elif typ in (FS_NAME_ACL, FS_NAME_EA):
             yield (None, 0, 0, 0, 0, 0, 0, r.pos - hp, ok)   # added to the previous entry
         if not ok:
             warn('backup is truncated (offset %d)' % hp)
