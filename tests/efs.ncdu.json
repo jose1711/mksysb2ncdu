@@ -1,0 +1,8 @@
+[1,2,{"progname":"mksysb2ncdu","progver":"1.0","timestamp":1796110513},
+[{"name":"/","asize":0,"dsize":0,"uid":0,"gid":0,"mode":16877,"mtime":1796110393},
+{"name":"enc","asize":7,"dsize":4096,"uid":0,"gid":0,"mode":33188,"mtime":1796110393},
+[{"name":"encd","asize":0,"dsize":0,"uid":0,"gid":0,"mode":16877,"mtime":1796110513},
+{"name":"inner","asize":2,"dsize":4096,"uid":0,"gid":0,"mode":33188,"mtime":1796110394},
+{"name":"mid","asize":3000,"dsize":4096,"uid":0,"gid":0,"mode":33188,"mtime":1796110513}],
+[{"name":"lost+found","asize":0,"dsize":0,"uid":0,"gid":0,"mode":16877,"mtime":1796110376}],
+{"name":"pl","asize":6,"dsize":4096,"uid":0,"gid":0,"mode":33188,"mtime":1796110378}]]
